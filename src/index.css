@@ -1,0 +1,407 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+:root {
+  --bg: #f4efe7;
+  --glass: rgba(255, 255, 255, 0.65);
+  --border: rgba(255, 255, 255, 0.4);
+  --accent: #edc84b;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ===============================
+   DARK MODE THEME
+================================ */
+
+body.dark {
+  --bg: #0b0f14;
+  --glass: rgba(20, 25, 34, 0.75);
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #facc15;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+}
+
+/* ===============================
+   TRUE PREMIUM DARK BACKGROUND
+================================ */
+body.dark {
+  --bg: #070a0f;
+
+  background: radial-gradient(
+      900px 500px at 20% -10%,
+      rgba(120, 140, 255, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px 500px at 80% -20%,
+      rgba(236, 72, 153, 0.08),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #0b0f14, #05070b 65%);
+}
+
+/* body.dark {
+  background: radial-gradient(
+      1200px 600px at 50% -200px,
+      rgba(88, 120, 255, 0.08),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #0b0f14, #070a0f 60%);
+} */
+
+body.dark .pizza-card {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 34, 45, 0.75),
+    rgba(12, 15, 22, 0.85)
+  );
+
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 30px 70px rgba(0, 0, 0, 0.85);
+}
+
+body.dark .img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.25),
+    transparent 45%,
+    rgba(0, 0, 0, 0.5)
+  );
+  pointer-events: none;
+}
+
+body.dark .pizza-content h3 {
+  color: #f9fafb;
+}
+
+body.dark .pizza-content p {
+  color: #9ca3af;
+}
+
+body.dark .price {
+  color: #facc15;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 255, 255, 0.08),
+    var(--bg) 60%
+  );
+  border-bottom: 1.6rem solid var(--accent);
+  padding: 4rem 2rem 8rem;
+  color: var(--text);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+body.dark::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.02'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+body.dark .pizza-card::before {
+  background: linear-gradient(120deg, #22d3ee, #6366f1, #a78bfa, #22d3ee);
+  opacity: 0;
+}
+
+body.dark .pizza-card:hover::before {
+  opacity: 0.1;
+  filter: blur(10px);
+}
+
+body.dark .pizza-card:hover::before {
+  opacity: 0.1;
+}
+
+/* LAYOUT */
+.container {
+  max-width: 96rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5.6rem;
+}
+
+/* HEADER */
+.header h1 {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 4.6rem;
+  font-weight: 300;
+  letter-spacing: 4px;
+  position: relative;
+  text-align: center;
+}
+
+.header h1::before,
+.header h1::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 2px;
+  width: 5rem;
+  background: var(--accent);
+}
+
+.header h1::before {
+  left: -70px;
+}
+
+.header h1::after {
+  right: 20;
+}
+
+/* MENU */
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.8rem;
+}
+
+.menu h2 {
+  font-size: 2.4rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  padding: 1rem 0;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+}
+
+.menu > p {
+  max-width: 60rem;
+  text-align: center;
+  font-size: 1.5rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* GRID */
+.pizzas {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+  gap: 3.2rem;
+  width: 100%;
+}
+
+/* CARD */
+.pizza-card {
+  position: relative;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: visible;
+  isolation: isolate;
+  box-shadow: var(--shadow);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  z-index: 0;
+}
+
+.pizza-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* IMAGE */
+.img-wrap {
+  position: relative;
+  height: 18rem;
+  overflow: hidden;
+}
+
+.img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.pizza-card:hover img {
+  transform: scale(1.08);
+}
+
+/* BADGE */
+.badge {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 1.1rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+}
+
+/* CONTENT */
+.pizza-content {
+  padding: 2rem 2.4rem 2.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.pizza-content h3 {
+  font-size: 1.9rem;
+  font-weight: 500;
+}
+
+.pizza-content p {
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* FOOTER */
+.pizza-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.icon {
+  font-size: 1.6rem;
+}
+
+/* SOLD OUT */
+.pizza-card.sold-out {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.pizza-card.sold-out img {
+  filter: grayscale(100%);
+}
+
+/* FOOTER */
+.footer {
+  font-size: 1.4rem;
+}
+
+.order {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4rem;
+}
+
+/* BUTTON */
+.btn {
+  border: none;
+  padding: 1.4rem 3.6rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #edc84b, #f6d860);
+  font-size: 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* SUBTLE WARM GLOW BORDER */
+.pizza-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 20px;
+  background: linear-gradient(
+    120deg,
+    #facc15,
+    /* soft yellow */ #fb923c,
+    /* orange */ #ef4444,
+    /* red */ #facc15
+  );
+  background-size: 300% 300%;
+  opacity: 0;
+  z-index: -1;
+  filter: blur(6px); /* softer blur */
+  transition: opacity 0.35s ease;
+  animation: glowMove 6s linear infinite; /* slower = calmer */
+}
+
+/* SHOW GLOW ON HOVER (LOW OPACITY) */
+.pizza-card:hover::before {
+  opacity: 0.1;
+}
+
+/* ANIMATION */
+@keyframes glowMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+/* ===============================
+   THEME TOGGLE BUTTON
+================================ */
+
+.theme-toggle {
+  position: absolute;
+  top: 3.2rem;
+  right: 3.2rem;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+/*
+SPACING SYSTEM (px)
+2 / 4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64 / 80 / 96 / 128
+
+FONT SIZE SYSTEM (px)
+10 / 12 / 14 / 16 / 18 / 20 / 24 / 30 / 36 / 44 /52 / 62 / 74 / 86 / 98
+*/
